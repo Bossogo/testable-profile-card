@@ -1,0 +1,233 @@
+:root {
+	--bg-start: #f5efe5;
+	--bg-end: #dce4f3;
+	--surface: #fffdf9;
+	--surface-strong: #ffffff;
+	--text: #1a1d1f;
+	--muted: #4d5257;
+	--border: #d5d9df;
+	--accent: #005b52;
+	--accent-soft: #cce9e1;
+	--shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+	--radius-lg: 1.25rem;
+	--radius-md: 0.85rem;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: "DM Sans", sans-serif;
+	color: var(--text);
+	min-height: 100vh;
+	background:
+		linear-gradient(140deg, var(--bg-start), var(--bg-end));
+}
+
+.page {
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+	padding: 1.15rem;
+}
+
+.profile-card {
+	width: min(1080px, 100%);
+	background: linear-gradient(160deg, var(--surface) 0%, var(--surface-strong) 100%);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow);
+	overflow: hidden;
+}
+
+.profile-layout {
+	display: grid;
+	grid-template-columns: 1fr;
+}
+
+.avatar-wrap {
+	margin: 0;
+	background: #10161e;
+	position: relative;
+}
+
+.avatar-wrap img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	min-height: 320px;
+	max-height: 540px;
+}
+
+.avatar-wrap figcaption {
+	position: absolute;
+	left: 1rem;
+	bottom: 1rem;
+	margin: 0;
+	padding: 0.45rem 0.7rem;
+	border-radius: 0.5rem;
+	color: #ffffff;
+	background: rgba(0, 0, 0, 0.5);
+	font-size: 0.9rem;
+}
+
+.profile-content {
+	padding: 1.2rem;
+	display: grid;
+	gap: 1rem;
+}
+
+.kicker {
+	font-size: 0.78rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--accent);
+	margin: 0;
+	font-weight: 700;
+}
+
+h1,
+h2,
+p {
+	margin: 0;
+}
+
+h1,
+h2 {
+	font-family: "Fraunces", serif;
+	line-height: 1.1;
+}
+
+h1 {
+	font-size: clamp(1.7rem, 4vw, 2.7rem);
+}
+
+h2 {
+	font-size: 1.15rem;
+}
+
+.title {
+	margin-top: 0.25rem;
+	color: var(--muted);
+	font-weight: 500;
+}
+
+p,
+li,
+a,
+label,
+input,
+button,
+output {
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+}
+
+.time {
+	display: inline-block;
+	margin-top: 0.35rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: var(--accent);
+	background: var(--accent-soft);
+	border-radius: 0.45rem;
+	padding: 0.2rem 0.5rem;
+}
+
+.social ul,
+.lists ul {
+	margin: 0.55rem 0 0;
+	padding-left: 1.2rem;
+}
+
+.social a {
+	color: #044f9f;
+	text-underline-offset: 0.16em;
+}
+
+.social a:hover {
+	color: #033773;
+}
+
+.lists {
+	display: grid;
+	gap: 0.75rem;
+	grid-template-columns: 1fr;
+}
+
+.avatar-controls {
+	margin-top: 0.25rem;
+	background: #f7f8fb;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-md);
+	padding: 0.95rem;
+}
+
+.control-row {
+	margin-top: 0.75rem;
+	display: grid;
+	gap: 0.45rem;
+}
+
+input[type="url"],
+input[type="file"],
+button {
+	width: 100%;
+	max-width: 100%;
+	border-radius: 0.55rem;
+	border: 1px solid #b9c1cb;
+	padding: 0.62rem 0.72rem;
+	font: inherit;
+}
+
+button {
+	width: fit-content;
+	min-width: 9rem;
+	color: #ffffff;
+	background: #0b5f56;
+	border-color: #0b5f56;
+	cursor: pointer;
+	font-weight: 700;
+}
+
+button:hover {
+	background: #084a43;
+}
+
+#avatar-status {
+	min-height: 1.2rem;
+	margin-top: 0.7rem;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+	outline: 3px solid #ef6c00;
+	outline-offset: 2px;
+}
+
+@media (min-width: 720px) {
+	.profile-layout {
+		grid-template-columns: 0.95fr 1.35fr;
+		min-height: 640px;
+	}
+
+	.profile-content {
+		padding: 1.6rem;
+		align-content: start;
+	}
+
+	.lists {
+		grid-template-columns: 1fr 1fr;
+	}
+}

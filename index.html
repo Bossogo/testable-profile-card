@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Testable Profile Card</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="styles.css" />
+		<script src="index.js" defer></script>
+	</head>
+	<body>
+		<main class="page" data-testid="test-page-main">
+			<article
+				class="profile-card"
+				data-testid="test-profile-card"
+				aria-labelledby="profile-name"
+			>
+				<div class="profile-layout" data-testid="test-profile-layout">
+					<figure class="avatar-wrap" data-testid="test-profile-figure">
+						<img
+							id="profile-avatar"
+							data-testid="test-user-avatar"
+							src="avatar.jpg"
+							alt="Portrait photo of Bossogo"
+							width="320"
+							height="400"
+						/>
+						<figcaption data-testid="test-avatar-caption">
+							Bossogo, software developer and problem solver.
+						</figcaption>
+					</figure>
+
+					<div class="profile-content" data-testid="test-profile-content">
+						<header data-testid="test-profile-header">
+							<p class="kicker" data-testid="test-profile-kicker">Profile</p>
+							<h1 id="profile-name" data-testid="test-user-name">Bossogo</h1>
+							<p class="title" data-testid="test-profile-title">
+								Frontend Developer
+							</p>
+						</header>
+
+						<p data-testid="test-user-bio">
+							I build clean, accessible user interfaces with modern web tools and
+							thoughtful details. I care about responsive layouts, keyboard
+							support, and smooth user experiences that remain fast and reliable.
+						</p>
+
+						<section aria-labelledby="time-heading" data-testid="test-time-section">
+							<h2 id="time-heading" data-testid="test-time-heading">
+								Current Time (Epoch Milliseconds)
+							</h2>
+							<output
+								id="user-time"
+								class="time"
+								data-testid="test-user-time"
+								aria-live="polite"
+								aria-atomic="true"
+							></output>
+						</section>
+
+						<nav
+							aria-label="Social links"
+							class="social"
+							data-testid="test-user-social-links"
+						>
+							<h2 data-testid="test-social-heading">Connect</h2>
+							<ul data-testid="test-social-list">
+								<li data-testid="test-user-social-item-github">
+									<a
+										data-testid="test-user-social-github"
+										href="https://github.com/Bossogo"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										GitHub
+									</a>
+								</li>
+								<li data-testid="test-user-social-item-linkedin">
+									<a
+										data-testid="test-user-social-linkedin"
+										href="https://www.linkedin.com"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										LinkedIn
+									</a>
+								</li>
+								<li data-testid="test-user-social-item-x">
+									<a
+										data-testid="test-user-social-x"
+										href="https://x.com"
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										X
+									</a>
+								</li>
+							</ul>
+						</nav>
+
+						<div class="lists" data-testid="test-preferences-group">
+							<section aria-labelledby="hobbies-heading" data-testid="test-hobbies-section">
+								<h2 id="hobbies-heading" data-testid="test-hobbies-heading">Hobbies</h2>
+								<ul data-testid="test-user-hobbies">
+									<li data-testid="test-user-hobby-coding">Building side projects</li>
+									<li data-testid="test-user-hobby-reading">Reading biographies</li>
+									<li data-testid="test-user-hobby-cycling">Weekend cycling</li>
+								</ul>
+							</section>
+
+							<section
+								aria-labelledby="dislikes-heading"
+								data-testid="test-dislikes-section"
+							>
+								<h2 id="dislikes-heading" data-testid="test-dislikes-heading">
+									Dislikes
+								</h2>
+								<ul data-testid="test-user-dislikes">
+									<li data-testid="test-user-dislike-clutter">Cluttered interfaces</li>
+									<li data-testid="test-user-dislike-latency">Slow web pages</li>
+									<li data-testid="test-user-dislike-poor-a11y">
+										Ignored accessibility basics
+									</li>
+								</ul>
+							</section>
+						</div>
+
+						<section
+							class="avatar-controls"
+							aria-labelledby="avatar-controls-heading"
+							data-testid="test-avatar-controls"
+						>
+							<h2 id="avatar-controls-heading" data-testid="test-avatar-controls-heading">
+								Change Avatar
+							</h2>
+							<p data-testid="test-avatar-controls-note">
+								Use a direct image URL or upload a local image file.
+							</p>
+
+							<div class="control-row" data-testid="test-avatar-url-row">
+								<label for="avatar-url" data-testid="test-avatar-url-label">
+									Avatar Image URL
+								</label>
+								<input
+									id="avatar-url"
+									data-testid="test-avatar-url-input"
+									type="url"
+									placeholder="https://example.com/photo.jpg"
+									autocomplete="off"
+								/>
+								<button
+									id="apply-avatar-url"
+									data-testid="test-avatar-url-button"
+									type="button"
+								>
+									Apply URL
+								</button>
+							</div>
+
+							<div class="control-row" data-testid="test-avatar-upload-row">
+								<label for="avatar-upload" data-testid="test-avatar-upload-label">
+									Upload Avatar Image
+								</label>
+								<input
+									id="avatar-upload"
+									data-testid="test-avatar-upload-input"
+									type="file"
+									accept="image/*"
+								/>
+							</div>
+
+							<p id="avatar-status" role="status" data-testid="test-avatar-status"></p>
+						</section>
+					</div>
+				</div>
+			</article>
+		</main>
+	</body>
+</html>
